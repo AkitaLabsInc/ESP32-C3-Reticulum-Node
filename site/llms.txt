@@ -1,6 +1,6 @@
 # ESP32-C3 Reticulum Node
 
-> GPL-licensed gateway firmware from Akita Labs Inc. that connects a desktop Reticulum Network Stack host over USB KISS and relays packets between ESP32-C3 nodes over ESP-NOW.
+> Gateway firmware from Akita Labs Inc. that connects a desktop Reticulum Network Stack host over USB KISS and relays packets between ESP32-C3 nodes over ESP-NOW.
 
 The supported PlatformIO target is ESP32-C3-DevKitM-1. The managed firmware adds optional Wi-Fi UDP and, after provisioning, an authenticated HTTP API, metrics and signed over-the-air firmware updates. This is a software release candidate for controlled pilots. Host-side protocol checks have passed, and broad deployment depends on physical acceptance, hardware security and recovery qualification.
 

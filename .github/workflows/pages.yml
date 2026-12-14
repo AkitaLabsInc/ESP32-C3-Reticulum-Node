@@ -21,35 +21,50 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Configure GitHub Pages
         id: pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - name: Set the published URL in site metadata
+      - name: Set and validate the published URL
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           python3 - <<'PY'
           import os
           from pathlib import Path
+          from urllib.parse import urlsplit
+          from xml.etree import ElementTree
 
           default_url = "https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node"
           pages_url = os.environ["PAGES_URL"].rstrip("/")
+          url = urlsplit(pages_url)
+          if url.scheme not in {"http", "https"} or not url.hostname or url.query or url.fragment:
+              raise SystemExit(f"GitHub Pages returned an invalid site URL: {pages_url!r}")
+
           site = Path("site")
-          for path in [*site.rglob("*.html"), site / "sitemap.xml", site / "robots.txt", site / "llms.txt"]:
-              content = path.read_text(encoding="utf-8")
-              path.write_text(content.replace(default_url, pages_url), encoding="utf-8")
+          sitemap = site / "sitemap.xml"
+          robots = site / "robots.txt"
+          if pages_url != default_url:
+              for path in [*site.rglob("*.html"), sitemap, robots, site / "llms.txt"]:
+                  content = path.read_text(encoding="utf-8")
+                  path.write_text(content.replace(default_url, pages_url), encoding="utf-8")
+
+          urls = ElementTree.parse(sitemap).findall("{*}url/{*}loc")
+          if not urls or any(not (entry.text or "").startswith(f"{pages_url}/") for entry in urls):
+              raise SystemExit("The sitemap must contain URLs on the configured Pages site.")
+          if f"Sitemap: {pages_url}/sitemap.xml" not in robots.read_text(encoding="utf-8").splitlines():
+              raise SystemExit("robots.txt must point to the published sitemap.")
           PY
 
       - name: Upload site files
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

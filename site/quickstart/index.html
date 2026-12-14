@@ -17,7 +17,7 @@
   <meta property="og:title" content="ESP32-C3 Reticulum Quickstart">
   <meta property="og:description" content="Build a USB KISS node, configure Reticulum on your desktop, and prepare a two-node ESP-NOW relay test.">
   <meta property="og:url" content="https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/quickstart/">
-  <meta property="og:image" content="https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/social.jpg">
+  <meta property="og:image" content="https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/social.jpg?v=2">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ESP32-C3 Reticulum Quickstart">
   <meta name="twitter:description" content="Build a USB KISS node, configure Reticulum on your desktop, and prepare a two-node ESP-NOW relay test.">
-  <meta name="twitter:image" content="https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/social.jpg">
+  <meta name="twitter:image" content="https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/social.jpg?v=2">
   <meta name="twitter:image:alt" content="ESP32-C3 Reticulum Node title beside a macro illustration of circuit board traces">
   <script type="application/ld+json">
   {
@@ -36,7 +36,7 @@
     "url": "https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/quickstart/",
     "mainEntityOfPage": "https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/quickstart/",
     "inLanguage": "en-CA",
-    "image": "https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/social.jpg",
+    "image": "https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/social.jpg?v=2",
     "about": {"@id": "https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/#firmware"},
     "isPartOf": {"@id": "https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/#website"},
     "publisher": {"@type": "Organization", "@id": "https://akitalabs.ca/#organization", "name": "Akita Labs Inc.", "url": "https://akitalabs.ca/"}
@@ -51,23 +51,24 @@
         <span class="mark" aria-hidden="true">R</span><span>Reticulum Node<small>ESP32-C3</small></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="../#features">Features</a>
-        <a href="../#validation">Validation</a>
-        <a href="./" aria-current="page">Quickstart</a>
+        <div class="nav-links">
+          <a href="../#features">Features</a>
+          <a href="../#validation">Validation</a>
+          <a href="./" aria-current="page">Quickstart</a>
+        </div>
+        <a class="button header-contact" href="#contact">Contact <span aria-hidden="true">↓</span></a>
       </nav>
-      <a class="button header-contact" href="#contact">Contact <span aria-hidden="true">↓</span></a>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <article class="wrap guide">
       <header class="guide-header">
-        <p class="eyebrow">Firmware quickstart</p>
         <h1>Build an <span>ESP32-C3</span> Reticulum node</h1>
         <p class="lede">Build the USB KISS firmware, connect it to Reticulum on your desktop, and bring up a second board to test the ESP-NOW relay.</p>
       </header>
       <div class="guide-grid">
-        <nav class="guide-nav" aria-label="On this page">
-          <p class="eyebrow">On this page</p>
+        <nav class="guide-nav" aria-labelledby="guide-nav-title">
+          <p id="guide-nav-title">On this page</p>
           <ol>
             <li><a href="#hardware">Check your hardware</a></li>
             <li><a href="#flash">Build and flash</a></li>
@@ -92,7 +93,7 @@ pio run -e esp32-c3-kiss-usb -t upload</code></pre>
           </section>
           <section id="kiss">
             <h2>3. Configure Reticulum</h2>
-            <p>Add a <code>KISSInterface</code> entry to the interfaces section of your desktop Reticulum configuration. Use the serial device that appears when you plug in the native USB connection. This example uses a Linux device name.</p>
+            <p>Add a <code>KISSInterface</code> entry under <code>[interfaces]</code> in the configuration your Reticulum host loads, commonly <code>~/.reticulum/config</code>. Set <code>port</code> to the serial device that appears when you plug in the native USB connection.</p>
             <pre tabindex="0"><code>[[ESP32_KISS]]
   type = KISSInterface
   enabled = yes
@@ -115,8 +116,15 @@ pio run -e esp32-c3-kiss-usb -t upload</code></pre>
   </main>
   <footer class="site-footer" id="contact">
     <div class="wrap footer-grid">
-      <div><p class="footer-project">ESP32-C3 Reticulum Node</p><p>GPL-licensed firmware from Akita Labs Inc.</p></div>
-      <div><h2>Project</h2><ul><li><a href="../">Project overview</a></li><li><a href="https://github.com/AkitaEngineering/ESP32-C3-Reticulum-Node">Firmware repository (access required)</a></li><li><a href="mailto:info@akitalabs.ca?subject=Reticulum%20Node%20source%20access">Request source access</a></li></ul></div>
+      <p class="footer-project">ESP32-C3 Reticulum Node</p>
+      <div>
+        <h2>Project</h2>
+        <ul role="list">
+          <li><a href="../">Project overview</a></li>
+          <li><a href="https://github.com/AkitaEngineering/ESP32-C3-Reticulum-Node">Firmware repository (access required)</a></li>
+          <li><a href="mailto:info@akitalabs.ca?subject=Reticulum%20Node%20source%20access">Request source access</a></li>
+        </ul>
+      </div>
       <div><h2><a href="https://akitalabs.ca/">Akita Labs Inc.</a></h2><address>4551 Zimmerman Ave<br>Niagara Falls, ON, Canada<br><a href="mailto:info@akitalabs.ca">info@akitalabs.ca</a></address></div>
     </div>
   </footer>
