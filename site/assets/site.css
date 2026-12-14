@@ -18,7 +18,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 img { display: block; max-width: 100%; height: auto; }
-figure, dl, dd { margin: 0; }
+figure { margin: 0; }
 h1, h2, h3, p { margin: 0; }
 address { font-style: normal; }
 a { color: inherit; text-underline-offset: .22em; }
@@ -53,13 +53,8 @@ h1 { margin-bottom: 1.35rem; font-size: clamp(2.75rem, 5.6vw, 5.35rem); letter-s
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.7rem; }
 .hero-image { width: 100%; aspect-ratio: 1.1; object-fit: cover; background: #171d17; }
 
-.spec-band { background: #eaece0; border-block: 1px solid var(--line); }
-.specs { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
-.specs > div { padding: 1.05rem 1.25rem; border-left: 1px solid var(--line); }
-.specs > div:first-child { padding-inline-start: 0; border-left: 0; }
-.specs dt { color: var(--muted); font: 600 .69rem/1.45 var(--mono); text-transform: uppercase; letter-spacing: .065em; }
-.specs dd { margin-top: .2rem; font-size: .96rem; font-weight: 750; }
 .section { padding-block: clamp(3.3rem, 7vw, 6.25rem); }
+.hero + .section { padding-block-start: 0; }
 .section-heading { display: grid; grid-template-columns: 1fr minmax(0, .85fr); align-items: end; gap: 2rem; margin-bottom: 2rem; }
 h2 { font-size: clamp(2.05rem, 4.85vw, 4.05rem); line-height: 1.04; letter-spacing: -.065em; }
 h3 { font-size: clamp(1.12rem, 2vw, 1.45rem); letter-spacing: -.03em; line-height: 1.25; }
@@ -134,10 +129,6 @@ pre code { overflow-wrap: normal; }
   .hero { grid-template-columns: 1fr; }
   h1 { font-size: clamp(2.7rem, 10.7vw, 5.2rem); }
   .hero-image { aspect-ratio: 1.4; }
-  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .specs > div { padding: .75rem .8rem; }
-  .specs > div:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .specs > div:last-child { grid-column: 1 / -1; border-top: 1px solid var(--line); }
   .section-heading, .faq, .guide-grid { grid-template-columns: 1fr; gap: 1rem; }
   .feature-grid { grid-template-columns: 1fr; }
   .gallery { gap: 1rem; }
