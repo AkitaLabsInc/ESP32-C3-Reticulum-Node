@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/</loc>
+    <image:image><image:loc>https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/circuit-traces.webp</image:loc></image:image>
+    <image:image><image:loc>https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/platformio-build.webp</image:loc></image:image>
+    <image:image><image:loc>https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/assets/reticulum-compat.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/quickstart/</loc>
+  </url>
+</urlset>

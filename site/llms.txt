@@ -1,0 +1,20 @@
+# ESP32-C3 Reticulum Node
+
+> GPL-licensed gateway firmware from Akita Labs Inc. that connects a desktop Reticulum Network Stack host over USB KISS and relays packets between ESP32-C3 nodes over ESP-NOW.
+
+The supported PlatformIO target is ESP32-C3-DevKitM-1. The managed firmware adds optional Wi-Fi UDP and, after provisioning, an authenticated HTTP API, metrics and signed over-the-air firmware updates. This is a software release candidate for controlled pilots. Host-side protocol checks have passed, and broad deployment depends on physical acceptance, hardware security and recovery qualification.
+
+## Project pages
+
+- [Project overview](https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/): Hardware target, interfaces and software verification screenshots.
+- [Quickstart](https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/quickstart/): Build, flash and configure a USB KISS node for a two-node relay test.
+
+## Source and engineering references
+
+The firmware links below require access to the private GitHub repository. Request access at info@akitalabs.ca.
+
+- [GitHub repository](https://github.com/AkitaEngineering/ESP32-C3-Reticulum-Node): Firmware source, build targets and license.
+- [Architecture](https://github.com/AkitaEngineering/ESP32-C3-Reticulum-Node/blob/main/docs/ARCHITECTURE.md): Interfaces, packet flow and routing.
+- [KISS interface](https://github.com/AkitaEngineering/ESP32-C3-Reticulum-Node/blob/main/docs/KISS_INTERFACE.md): Serial framing and ESP32-C3 USB behaviour.
+- [Production readiness](https://github.com/AkitaEngineering/ESP32-C3-Reticulum-Node/blob/main/docs/PRODUCTION_READINESS.md): Hardware validation, managed provisioning and release gates.
+- [Akita Labs Inc.](https://akitalabs.ca/): Publisher, Niagara Falls, Ontario, Canada. Contact info@akitalabs.ca.

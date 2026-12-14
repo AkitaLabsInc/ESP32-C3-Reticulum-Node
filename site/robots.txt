@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akitalabsinc.github.io/ESP32-C3-Reticulum-Node/sitemap.xml
